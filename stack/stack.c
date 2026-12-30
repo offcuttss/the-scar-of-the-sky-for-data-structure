@@ -4,12 +4,21 @@
 
 /* 06 客栈十二级。用递归求解。 */
 int stair_ways(int n) {
-    return -2;
+    if (n <= 1) {
+        return 1;
+    }
+    return stair_ways(n - 1) + stair_ways(n - 2);
 }
 
 /* 07 山路四十级。另写一个非递归版本，保留上面的解法。 */
 int stair_ways_fast(int n) {
-    return -2;
+    int prev = 1, cur = 1;  /* ways(0)=1, ways(1)=1 */
+    for (int i = 2; i <= n; i++) {
+        int next = prev + cur;
+        prev = cur;
+        cur = next;
+    }
+    return cur;
 }
 
 /* 11 未了的心愿。先完成当前任务，再接取一组新嘱托。 */

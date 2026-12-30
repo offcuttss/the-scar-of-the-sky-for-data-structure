@@ -3,9 +3,17 @@
 
 /* 排序与稳定分组。在此实现接口，可添加 static 辅助函数。-2 表示尚未完成。 */
 
-/* 08 听天由命。请自行实现 Fisher–Yates 洗牌。 */
+/* 08 听天由命。Fisher–Yates 洗牌，从右向左，每轮调用一次 rand()。 */
 void shuffle(int arr[], int n) {
-    /* TODO 使用 rand()，在原数组中打乱竹签。 */
+    if (arr == NULL || n <= 1) {
+        return;
+    }
+    for (int i = n - 1; i > 0; i--) {
+        int j = rand() % (i + 1);
+        int tmp = arr[i];
+        arr[i] = arr[j];
+        arr[j] = tmp;
+    }
 }
 
 /* 13 谁在前面 */
